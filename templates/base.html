@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{% block title %}Lead Score Manager{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">LeadScore<span>AI</span></div>
+  <nav>
+    <a href="{{ url_for('dashboard') }}">Dashboard</a>
+    <a href="{{ url_for('leads_view') }}">Leads</a>
+    <a href="{{ url_for('major_leads') }}">Major Leads</a>
+    <a href="{{ url_for('low_leads') }}">Low Leads</a>
+    <a href="{{ url_for('profile') }}">Profile</a>
+    <a class="logout" href="{{ url_for('logout') }}">Logout</a>
+  </nav>
+</header>
+<main class="container">
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      <div class="flash">
+        {% for m in messages %}<div class="flash-item">{{ m }}</div>{% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer">© {{ 2025 }} LeadScoreAI — Demo</footer>
+</body>
+</html>

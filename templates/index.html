@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Lead Score Manager{% endblock %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="grid">
+  <div class="card"><div class="k">Total Leads</div><div class="v">{{ total }}</div></div>
+  <div class="card"><div class="k">Conversion Rate</div><div class="v">{{ conv_rate }}%</div></div>
+  <div class="card"><div class="k">Major Leads (≥ 70%)</div><div class="v">{{ major }}</div></div>
+  <div class="card"><div class="k">Low Leads (&lt; 40%)</div><div class="v">{{ low }}</div></div>
+</div>
+
+<div class="grid two">
+  <div class="card">
+    <h3>Leads by Category</h3>
+    <canvas id="catChart"></canvas>
+  </div>
+  <div class="card">
+    <h3>AI Score Distribution</h3>
+    <canvas id="scoreChart"></canvas>
+  </div>
+</div>
+
+<div class="actions">
+  <a class="btn" href="{{ url_for('sync_fake') }}">Import Fake FB Leads</a>
+  <a class="btn" href="{{ url_for('train') }}">Train AI Model</a>
+  <a class="btn" href="{{ url_for('add_lead') }}">Add Lead</a>
+</div>
+
+<script>
+const byCat = {{ by_cat|tojson }};
+const catCtx = document.getElementById('catChart').getContext('2d');
+new Chart(catCtx, {
+  type: 'pie',
+  data: {
+    labels: Object.keys(byCat),
+    datasets: [{ data: Object.values(byCat) }]
+  }
+});
+
+const scores = {{ scores|tojson }};
+const scoreCtx = document.getElementById('scoreChart').getContext('2d');
+new Chart(scoreCtx, {
+  type: 'bar',
+  data: {
+    labels: scores.map((_,i)=>i+1),
+    datasets: [{ label: 'AI Score (%)', data: scores }]
+  },
+  options: {
+    scales: { y: { beginAtZero: true, max: 100 } }
+  }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Leads — Lead Score Manager{% endblock %}
+{% block content %}
+<h1>Leads</h1>
+<form class="filters" method="get">
+  <input type="text" name="search" placeholder="Search name/email/phone" value="{{ request.args.get('search','') }}"/>
+  <select name="category">
+    <option value="">All Categories</option>
+    {% for c in categories %}
+      <option value="{{ c }}" {% if request.args.get('category')==c %}selected{% endif %}>{{ c }}</option>
+    {% endfor %}
+  </select>
+  <select name="location">
+    <option value="">All Locations</option>
+    {% for l in locations %}
+      <option value="{{ l }}" {% if request.args.get('location')==l %}selected{% endif %}>{{ l }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn" type="submit">Apply</button>
+  <a class="btn" href="{{ url_for('add_lead') }}">+ Add Lead</a>
+</form>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Location</th>
+      <th>Category</th><th>Exp</th><th>Budget</th><th>Source</th><th>AI Score</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for l in leads %}
+    <tr>
+      <td>{{ l.id }}</td>
+      <td>{{ l.name }}</td>
+      <td>{{ l.email }}</td>
+      <td>{{ l.phone }}</td>
+      <td>{{ l.location }}</td>
+      <td>{{ l.category }}</td>
+      <td>{{ l.experience_years }}</td>
+      <td>{{ l.budget }}</td>
+      <td>{{ l.source }}</td>
+      <td>
+        <span class="pill {% if l.ai_score>=0.7 %}good{% elif l.ai_score<0.4 %}bad{% else %}mid{% endif %}">
+          {{ (l.ai_score*100)|round(1) }}%
+        </span>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

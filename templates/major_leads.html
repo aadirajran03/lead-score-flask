@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Major Leads — Lead Score Manager{% endblock %}
+{% block content %}
+<h1>Major Leads (≥ {{ threshold }}%)</h1>
+<table class="table">
+  <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Location</th><th>Category</th><th>AI Score</th></tr></thead>
+  <tbody>
+  {% for l in leads %}
+    <tr>
+      <td>{{ l.id }}</td><td>{{ l.name }}</td><td>{{ l.email }}</td>
+      <td>{{ l.location }}</td><td>{{ l.category }}</td>
+      <td><span class="pill good">{{ (l.ai_score*100)|round(1) }}%</span></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

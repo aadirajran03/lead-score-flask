@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Profile — Lead Score Manager{% endblock %}
+{% block content %}
+<h1>Profile</h1>
+<div class="card">
+  <p><strong>User:</strong> {{ user }}</p>
+  <p><strong>Major lead threshold:</strong> {{ major_threshold }}%</p>
+  <p><strong>Low lead threshold:</strong> {{ low_threshold }}%</p>
+  <p>This is a simple demo profile page. Hook this to a real auth system in production.</p>
+</div>
+{% endblock %}
